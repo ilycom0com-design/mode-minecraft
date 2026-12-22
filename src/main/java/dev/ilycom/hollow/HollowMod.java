@@ -7,17 +7,21 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 
 public class HollowMod implements ModInitializer {
     public static final String MOD_ID = "the_hollow";
+    private static final Identifier HOLLOW_ID = Identifier.of(MOD_ID, "hollow");
     public static final EntityType<HollowEntity> HOLLOW = Registry.register(
         Registries.ENTITY_TYPE,
-        Identifier.of(MOD_ID, "hollow"),
+        HOLLOW_ID,
         EntityType.Builder.create(HollowEntity::new, SpawnGroup.MONSTER)
-            .dimensions(0.72f, 2.35f).maxTrackingRange(64).build()
+            .dimensions(0.72f, 2.35f).maxTrackingRange(64)
+            .build(RegistryKey.of(RegistryKeys.ENTITY_TYPE, HOLLOW_ID))
     );
 
     @Override public void onInitialize() {
