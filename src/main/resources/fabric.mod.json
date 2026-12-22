@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "the_hollow",
+  "version": "${version}",
+  "name": "The Hollow",
+  "description": "A quiet horror experience: investigate strange signs, survive the Hollow, and recover what it steals.",
+  "authors": ["ilycom0com-design"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.ilycom.hollow.HollowMod"],
+    "client": ["dev.ilycom.hollow.HollowClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
