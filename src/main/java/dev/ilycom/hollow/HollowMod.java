@@ -2,6 +2,7 @@ package dev.ilycom.hollow;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
 import net.minecraft.registry.Registries;
@@ -9,7 +10,6 @@ import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
-import net.minecraft.util.math.BlockPos;
 
 public class HollowMod implements ModInitializer {
     public static final String MOD_ID = "the_hollow";
@@ -21,9 +21,9 @@ public class HollowMod implements ModInitializer {
     );
 
     @Override public void onInitialize() {
+        FabricDefaultAttributeRegistry.register(HOLLOW, HollowEntity.createHollowAttributes());
         ServerTickEvents.END_WORLD_TICK.register(world -> {
             for (ServerPlayerEntity player : world.getPlayers()) {
-                BlockPos p = player.getBlockPos();
                 if (world.getTime() % 2400 == 0 && world.random.nextFloat() < 0.18f) {
                     player.sendMessage(Text.literal("§8[?] §7Ты слышишь тихий шорох где-то рядом..."), true);
                 }
